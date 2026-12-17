@@ -4,7 +4,9 @@ export type DentalIconName =
   | 'braces'
   | 'crown'
   | 'whitening'
-  | 'rootcanal';
+  | 'rootcanal'
+  | 'cleaning'
+  | 'mouthwash';
 
 export interface Service {
   id: string;

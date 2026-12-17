@@ -79,5 +79,28 @@ export function DentalIcon({ name, size = 28, className }: DentalIconProps) {
           <circle cx="16" cy="10.5" r="1.5" fill="currentColor" stroke="none" />
         </svg>
       );
+
+    case 'cleaning':
+      return (
+        <svg {...sharedProps}>
+          <path d="M6 22l12-12" />
+          <path d="M18 10l4-4 3 3-4 4" />
+          <path d="M8 20l4 4" />
+          <path d="M6 22l-2 2 4 4 2-2" />
+          <path d="M24 14v4M22 16h4" />
+          <path d="M11 6v3M9.5 7.5h3" />
+        </svg>
+      );
+
+    case 'mouthwash':
+      return (
+        <svg {...sharedProps}>
+          <rect x="12" y="4" width="8" height="4" rx="1" />
+          <path d="M13 8h6l2 4v13a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V12l2-4Z" />
+          <path d="M11 17c2-1.2 3.5-1.2 5 0s3 1.2 5 0" />
+          <circle cx="24" cy="9" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="26" cy="13" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
   }
 }

@@ -55,6 +55,24 @@ export const SERVICES: Service[] = [
     image:
       'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80&auto=format&fit=crop',
   },
+  {
+    id: 'mouth-cleaning',
+    title: 'Mouth Cleaning',
+    description:
+      'Thorough ultrasonic scaling and stain polishing to remove plaque, tartar buildup, and keep your gums healthy.',
+    icon: 'cleaning',
+    image:
+      'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80&auto=format&fit=crop',
+  },
+  {
+    id: 'mouth-washing',
+    title: 'Mouth Washing',
+    description:
+      'Clinical antibacterial oral rinse and breath-freshening care to soothe gums and protect against oral bacteria.',
+    icon: 'mouthwash',
+    image:
+      'https://images.unsplash.com/photo-1559591937-abc56713163b?w=800&q=80&auto=format&fit=crop',
+  },
 ];
 
 export const SERVICE_STRIP_ITEMS: ServiceStripItem[] = [
