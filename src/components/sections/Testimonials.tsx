@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../../data/testimonials';
 import { cn } from '../../utils/cn';
@@ -8,6 +9,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 export function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
 
   const total = TESTIMONIALS.length;
   const active = TESTIMONIALS[activeIndex] ?? TESTIMONIALS[0];
@@ -82,62 +84,85 @@ export function Testimonials() {
             </div>
           </div>
 
-          {/* Testimonial Card */}
+          {/* Testimonial Card with touch swipe support */}
           <div
             role="group"
             aria-roledescription="slide"
             aria-label={`${activeIndex + 1} of ${total}`}
-            className="relative rounded-2xl bg-surface-light border border-teal/15 p-6 sm:p-10 shadow-card max-w-4xl mx-auto"
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartXRef.current;
+              const endX = e.changedTouches[0]?.clientX;
+              touchStartXRef.current = null;
+              if (startX === null || endX === undefined) return;
+              const delta = startX - endX;
+              if (Math.abs(delta) > 40) {
+                if (delta > 0) handleNext();
+                else handlePrev();
+              }
+            }}
+            className="relative rounded-2xl bg-surface-light border border-teal/15 p-6 sm:p-10 shadow-card max-w-4xl mx-auto overflow-hidden"
           >
             <Quote
               className="hidden sm:block absolute top-8 right-8 h-12 w-12 text-teal/15"
               aria-hidden="true"
             />
 
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-              <div className="h-20 w-20 rounded-full overflow-hidden border-4 border-white shadow-md shrink-0 bg-teal-50">
-                <SafeImage
-                  src={active.avatar}
-                  alt={active.name}
-                  width={160}
-                  height={160}
-                  loading="lazy"
-                  fallbackIcon="tooth"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              <div className="space-y-4">
-                <div
-                  className="flex items-center justify-center sm:justify-start gap-1"
-                  aria-label={`${active.rating} out of 5 stars`}
-                >
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star
-                      key={idx}
-                      className={cn(
-                        'h-5 w-5',
-                        idx < active.rating
-                          ? 'fill-star text-star'
-                          : 'text-slate-300'
-                      )}
-                      aria-hidden="true"
-                    />
-                  ))}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left"
+              >
+                <div className="h-20 w-20 rounded-full overflow-hidden border-4 border-white shadow-md shrink-0 bg-teal-50">
+                  <SafeImage
+                    src={active.avatar}
+                    alt={active.name}
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                    fallbackIcon="tooth"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
 
-                <blockquote className="text-base sm:text-lg text-navy font-medium leading-relaxed">
-                  &ldquo;{active.quote}&rdquo;
-                </blockquote>
+                <div className="space-y-4">
+                  <div
+                    className="flex items-center justify-center sm:justify-start gap-1"
+                    aria-label={`${active.rating} out of 5 stars`}
+                  >
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <Star
+                        key={idx}
+                        className={cn(
+                          'h-5 w-5',
+                          idx < active.rating
+                            ? 'fill-star text-star'
+                            : 'text-slate-300'
+                        )}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
 
-                <div>
-                  <p className="font-heading font-semibold text-base text-navy">
-                    {active.name}
-                  </p>
-                  <p className="text-sm text-ink-muted">{active.location}</p>
+                  <blockquote className="text-base sm:text-lg text-navy font-medium leading-relaxed">
+                    &ldquo;{active.quote}&rdquo;
+                  </blockquote>
+
+                  <div>
+                    <p className="font-heading font-semibold text-base text-navy">
+                      {active.name}
+                    </p>
+                    <p className="text-sm text-ink-muted">{active.location}</p>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Live status & Marker dots */}
@@ -158,7 +183,7 @@ export function Testimonials() {
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Go to testimonial ${idx + 1}: ${item.name}`}
                   aria-current={isCurrent ? 'true' : undefined}
-                  className="inline-flex h-8 min-w-[32px] items-center justify-center px-1"
+                  className="inline-flex h-11 min-w-[36px] items-center justify-center px-1"
                 >
                   <span
                     className={cn(

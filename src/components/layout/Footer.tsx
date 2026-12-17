@@ -7,11 +7,11 @@ import { ToothLogo } from '../ui/ToothLogo';
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white pt-16 pb-6">
+    <footer className="bg-navy text-white pt-16 pb-24 md:pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Col 1: Brand */}
-          <div className="space-y-4">
+          <div className="space-y-4 md:col-span-2 lg:col-span-1">
             <a href="#home" aria-label="Nirmal Dental Care Home" className="inline-block">
               <ToothLogo variant="dark" size="sm" />
             </a>

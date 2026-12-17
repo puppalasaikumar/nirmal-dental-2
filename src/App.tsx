@@ -1,6 +1,8 @@
 import { MotionConfig } from 'framer-motion';
 import { Footer } from './components/layout/Footer';
+import { MobileActionBar } from './components/layout/MobileActionBar';
 import { Navbar } from './components/layout/Navbar';
+import { ScrollToTop } from './components/layout/ScrollToTop';
 import { TopBar } from './components/layout/TopBar';
 import { About } from './components/sections/About';
 import { CTABanner } from './components/sections/CTABanner';
@@ -28,6 +30,8 @@ export function App() {
           <CTABanner />
         </main>
         <Footer />
+        <MobileActionBar />
+        <ScrollToTop />
       </div>
     </MotionConfig>
   );

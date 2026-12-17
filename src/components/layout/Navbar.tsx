@@ -155,57 +155,64 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile slide-down panel */}
+      {/* Mobile slide-down panel with click-outside backdrop */}
       {mobileOpen && (
-        <div
-          id="mobile-nav-panel"
-          ref={panelRef}
-          className="lg:hidden border-t border-slate-100 bg-white shadow-cardHover"
-        >
-          <nav aria-label="Mobile" className="max-w-7xl mx-auto px-4 py-4 space-y-1">
-            <ul className="space-y-1">
-              {NAV_LINKS.map((link) => {
-                const targetId = link.href.replace('#', '');
-                const isActive = activeSection === targetId;
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="lg:hidden fixed inset-0 top-20 z-40 bg-navy/30 backdrop-blur-[1px]"
+          />
+          <div
+            id="mobile-nav-panel"
+            ref={panelRef}
+            className="lg:hidden relative z-50 border-t border-slate-100 bg-white shadow-cardHover max-h-[calc(100dvh-5rem)] overflow-y-auto"
+          >
+            <nav aria-label="Mobile" className="max-w-7xl mx-auto px-4 py-4 space-y-1">
+              <ul className="space-y-1">
+                {NAV_LINKS.map((link) => {
+                  const targetId = link.href.replace('#', '');
+                  const isActive = activeSection === targetId;
 
-                return (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      aria-current={isActive ? 'page' : undefined}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        'flex items-center justify-between min-h-[44px] px-4 py-2.5 rounded-lg text-base font-medium transition-colors',
-                        isActive
-                          ? 'bg-teal text-white font-semibold'
-                          : 'text-ink hover:bg-teal-50 hover:text-navy'
-                      )}
-                    >
-                      <span>{link.label}</span>
-                      {link.hasDropdown && (
-                        <ChevronDown className="h-4 w-4 opacity-80" aria-hidden="true" />
-                      )}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="pt-3 border-t border-slate-100">
-              <Button
-                as="a"
-                href="#contact"
-                variant="teal"
-                size="lg"
-                iconLeft={Calendar}
-                iconRight={ArrowRight}
-                onClick={() => setMobileOpen(false)}
-                className="w-full"
-              >
-                Book Appointment
-              </Button>
-            </div>
-          </nav>
-        </div>
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          'flex items-center justify-between min-h-[44px] px-4 py-2.5 rounded-lg text-base font-medium transition-colors',
+                          isActive
+                            ? 'bg-teal text-white font-semibold'
+                            : 'text-ink hover:bg-teal-50 hover:text-navy'
+                        )}
+                      >
+                        <span>{link.label}</span>
+                        {link.hasDropdown && (
+                          <ChevronDown className="h-4 w-4 opacity-80" aria-hidden="true" />
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="pt-3 border-t border-slate-100">
+                <Button
+                  as="a"
+                  href="#contact"
+                  variant="teal"
+                  size="lg"
+                  iconLeft={Calendar}
+                  iconRight={ArrowRight}
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full"
+                >
+                  Book Appointment
+                </Button>
+              </div>
+            </nav>
+          </div>
+        </>
       )}
     </header>
   );

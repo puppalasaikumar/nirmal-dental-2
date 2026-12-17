@@ -1,9 +1,9 @@
-import { Clock, MapPin } from 'lucide-react';
+import { Clock, MapPin, Phone } from 'lucide-react';
 import { SITE_INFO } from '../../data/siteInfo';
 
 function SocialIcons() {
   return (
-    <div className="flex items-center justify-center md:justify-end gap-2">
+    <div className="hidden md:flex items-center justify-end gap-2">
       <a
         href={SITE_INFO.social.whatsapp}
         target="_blank"
@@ -57,16 +57,26 @@ function SocialIcons() {
 
 export function TopBar() {
   return (
-    <div className="bg-navy text-white text-xs py-2 border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 items-center gap-1.5 text-center md:text-left">
-        <div className="flex items-center justify-center md:justify-start gap-1.5 text-white/90">
+    <div className="bg-navy text-white text-xs py-1.5 sm:py-2 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between md:grid md:grid-cols-3 gap-2">
+        <div className="flex items-center gap-1.5 text-white/90">
           <MapPin className="h-3.5 w-3.5 text-teal-50 shrink-0" aria-hidden="true" />
           <span>{SITE_INFO.location}</span>
         </div>
-        <div className="flex items-center justify-center gap-1.5 text-white/90">
+
+        <div className="hidden md:flex items-center justify-center gap-1.5 text-white/90">
           <Clock className="h-3.5 w-3.5 text-teal-50 shrink-0" aria-hidden="true" />
           <span>{SITE_INFO.hours}</span>
         </div>
+
+        <a
+          href={SITE_INFO.phoneHref}
+          className="md:hidden inline-flex items-center gap-1.5 font-medium text-teal-50 hover:text-white"
+        >
+          <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{SITE_INFO.phone}</span>
+        </a>
+
         <SocialIcons />
       </div>
     </div>

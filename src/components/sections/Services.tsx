@@ -25,7 +25,7 @@ export function Services() {
               key={service.id}
               className="group bg-white rounded-card shadow-card hover:shadow-cardHover transition-shadow duration-200 border border-slate-100 flex items-stretch overflow-hidden"
             >
-              <div className="w-28 sm:w-32 shrink-0 aspect-square sm:aspect-auto overflow-hidden bg-teal-50">
+              <div className="w-24 sm:w-32 shrink-0 aspect-square sm:aspect-auto overflow-hidden bg-teal-50">
                 <SafeImage
                   src={service.image}
                   alt={service.title}
