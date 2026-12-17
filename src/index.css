@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :where(a:any-link, button, summary, input, [tabindex]):focus-visible {
+    outline: 2px solid #0F8B8D;
+    outline-offset: 2px;
+  }
+}
+
+/* Visually hidden utility (remains accessible to screen readers & skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Hide scrollbar for horizontal mobile service strip while keeping native scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native CSS Scrollspy progressive enhancement */
+@supports (scroll-target-group: auto) {
+  .primary-nav-list {
+    scroll-target-group: auto;
+  }
+}
+
+/* Before / After range input overlay styling */
+.ba-range-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.ba-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+
+.ba-range-input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+
+.ba-range-input:focus-visible {
+  outline: 3px solid #0F8B8D;
+  outline-offset: -3px;
+}
